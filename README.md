@@ -1,194 +1,152 @@
-🚗 Mercedes Sales Dashboard (Power BI)
+# Mercedes-Benz Sales Analytics | Python & Power BI
 
-📊 Project Overview
+An automotive sales analytics portfolio project combining automated Python reporting with an interactive, model-specific Power BI dashboard.
 
-This project presents a **fully interactive Power BI dashboard** built to analyze Mercedes-Benz sales performance across multiple luxury models.
+The project analyzes **5,000 synthetic sales records** from 2023–2024 across four Mercedes-Benz models: CLS 63, SLS AMG, AMG GT 63 and AMG G 63. The goal is to demonstrate how raw CSV data can be transformed into useful business insights through data cleaning, aggregation, visualization and reporting.
 
-The dashboard is designed with a **multi-page architecture**, where each page represents a specific car model:
+> The data is synthetic and is used for educational purposes. This project is not affiliated with Mercedes-Benz and does not represent official company sales figures.
 
-* CLS 63
-* SLS AMG
-* AMG GT 63
-* AMG G 63
+## Project workflow
 
-Each page is dynamically filtered using **page-level filters**, ensuring that all KPIs and visualizations display data specific to the selected model.
+```text
+Mercedes_sales_data.csv
+        |
+        +-- Python (Pandas)
+        |     Data cleaning -> KPI calculations -> grouped analysis
+        |     -> CSV reports and Matplotlib charts
+        |
+        +-- Power BI Desktop
+              DAX measures -> model-specific interactive dashboard pages
+```
 
-The primary goal of this project is to combine **data analysis, business insights, and premium UI design** into a single, user-friendly dashboard.
+The Python script and Power BI report use the same source dataset. Generated Python reports can be imported into Power BI separately; the existing PBIX does not refresh automatically when the script runs.
 
+## Python implementation
 
+The [Python solution](mercedes_sales_analysis.py) automates the following tasks:
 
-🎯 Objectives
+- Loads the CSV dataset using Pandas.
+- Converts dates, quantities and prices into suitable data types.
+- Removes records with missing essential fields or non-positive quantities and prices.
+- Calculates revenue, total units sold, weighted average selling price and model revenue share.
+- Compares vehicle models, regions, countries, colours, fuel types and customer categories.
+- Calculates monthly revenue trends and identifies the highest-performing month.
+- Generates four CSV reports and four charts using Pandas and Matplotlib.
 
-* Analyze sales performance across different Mercedes models
-* Identify regional sales trends
-* Understand customer preferences (fuel type, color, segment)
-* Build a visually appealing and interactive dashboard
-* Demonstrate Power BI, DAX, and data storytelling skills
+## Dataset
 
+| Column | Description |
+| --- | --- |
+| Date | Sales record date |
+| Model | Mercedes-Benz vehicle model |
+| Region, Country | Geographic market |
+| Dealer | Dealer name in the dataset |
+| Units_Sold | Number of vehicles in the sales record |
+| Price_USD | Price per vehicle in US dollars |
+| Revenue | Record revenue, recalculated by the script |
+| Customer_Type | New or returning customer category |
+| Segment | Sedan, SUV or supercar |
+| Fuel_Type, Color | Vehicle fuel and colour categories |
 
+## Analysis results
 
-🧹 Data Preparation & Cleaning
+The uploaded Python script was executed against the complete repository CSV using Pandas 2.2.3 and Matplotlib 3.10.8. All 5,000 records passed the script's filters, and all eight output files were generated successfully.
 
-To ensure accuracy and consistency, the dataset underwent the following transformations:
+| KPI | Result |
+| --- | ---: |
+| Sales records processed | 5,000 |
+| Vehicles sold | 14,907 |
+| Total revenue | $2,764,771,944 |
+| Weighted average selling price | $185,468.03 |
+| Top model by units sold | AMG GT 63 |
+| Top model by revenue | SLS AMG |
+| Highest revenue region | Asia |
+| Highest revenue month | March 2024 |
 
-* Removed inconsistencies and standardized categorical values
-* Corrected segment classifications:
+### Performance by model
 
-  * Sedan
-  * SUV
-  * Supercar
-* Verified relationships between model and segment
-* Created calculated fields such as Revenue
-* Ensured proper formatting for dates, regions, and numerical values
+| Model | Units sold | Revenue (USD) | Revenue share |
+| --- | ---: | ---: | ---: |
+| AMG GT 63 | 3,801 | $686,695,724 | 24.84% |
+| CLS 63 | 3,765 | $358,422,337 | 12.96% |
+| AMG G 63 | 3,672 | $767,786,736 | 27.77% |
+| SLS AMG | 3,669 | $951,867,147 | 34.43% |
 
+AMG GT 63 leads in sales volume, but SLS AMG generates the highest revenue. Asia and Europe contribute nearly equal revenue. Petrol accounts for 12,683 vehicles and hybrid for 2,224 vehicles in this dataset.
 
+## Power BI dashboard
 
-🛠️ Tools & Technologies
+The report contains four model-specific pages with page-level filters, KPI cards, regional sales visualizations, colour preferences and country-level sales distribution. The dashboard uses a consistent dark visual theme.
 
-* **Power BI Desktop**
-* **DAX (Data Analysis Expressions)**
-* **Excel / CSV Dataset**
-* **Data Cleaning & Transformation**
-* **Data Visualization & UI Design**
+### CLS 63
 
+![CLS 63 sedan dashboard](cls63.png)
 
+### SLS AMG
 
-📊 Dashboard Structure
+![SLS AMG supercar dashboard](sls_amg.png)
 
-The dashboard is divided into **four dedicated pages**, each focusing on a specific Mercedes model.
+### AMG GT 63
 
+![AMG GT 63 luxury sedan dashboard](amg_gt63.png)
 
+### AMG G 63
 
-🚘 CLS 63 — Sedan Segment Analysis
+![AMG G 63 SUV dashboard](amg_g63.png)
 
-This page provides insights into the CLS 63 model, focusing on sedan performance.
+## Repository structure
 
-Key Highlights:
+```text
+Mercedes-Sales-Analytics-Python-PowerBI/
+├── mercedes_sales_analysis.py
+├── requirements.txt
+├── Mercedes_sales_data.csv
+├── Mercedes Sales Dashboard.pbix
+├── cls63.png
+├── sls_amg.png
+├── amg_gt63.png
+├── amg_g63.png
+└── README.md
+```
 
-* Total Revenue and Units Sold
-* Regional sales distribution
-* Color preferences
-* Customer fuel type trends
+## How to run
 
-📸 Dashboard Preview:
-![CLS 63](cls63.png)
+Download or clone this repository and open a terminal in its root folder.
 
----
+```bash
+python -m pip install -r requirements.txt
+python mercedes_sales_analysis.py
+```
 
-🏎️ SLS AMG — Supercar Performance
+Using a project-specific virtual environment is recommended to avoid changing dependencies in other Python projects.
 
-This page highlights the performance of a high-end supercar segment.
+The program prints its sales summary and creates the following files in `python_results/`:
 
-Key Highlights:
+| Output | Purpose |
+| --- | --- |
+| cleaned_sales.csv | Filtered records with recalculated revenue and month |
+| model_performance.csv | Model-wise units, revenue and revenue share |
+| regional_revenue.csv | Revenue grouped by region |
+| monthly_revenue.csv | Monthly revenue totals |
+| model_sales.png | Model sales bar chart |
+| region_revenue.png | Regional revenue bar chart |
+| monthly_revenue.png | Monthly revenue line chart |
+| color_preferences.png | Colour preference bar chart |
 
-* High-value revenue analysis
-* Premium segment insights
-* Regional contribution comparison
+For the interactive dashboard, open `Mercedes Sales Dashboard.pbix` in Power BI Desktop. Navigate between the four model pages and interact with the visuals.
 
-📸 Dashboard Preview:
-![SLS AMG](sls_amg.png)
+## Technologies
 
+- Python, Pandas, Matplotlib and Pathlib
+- Power BI Desktop and DAX
+- CSV data processing, exploratory data analysis and visualization
 
+## Limitations
 
-🚗 AMG GT 63 — Luxury Sedan Insights
+The project performs descriptive analytics, not demand forecasting or machine learning. The script does not automatically detect duplicates or validate every categorical field. The dataset does not include costs, so revenue should not be interpreted as profit. Generated reports are not linked automatically to the existing Power BI report.
 
-This page focuses on luxury sedan performance with balanced global demand.
-
-Key Highlights:
-
-* Revenue trends across regions
-* Units sold distribution
-* Customer preferences
-
-📸 Dashboard Preview:
-![AMG GT 63](amg_gt63.png)
-
-
-
-🚙 AMG G 63 — SUV Performance Analysis
-
-This page analyzes the SUV segment, known for strong global demand.
-
-Key Highlights:
-
-* SUV segment dominance
-* High demand across multiple regions
-* Strong revenue contribution
-
-📸 Dashboard Preview:
-![AMG G 63](amg_g63.png)
-
-
-
-📈 Key Visualizations
-
-The dashboard includes the following visual components:
-
-* KPI Cards
-
-  * Total Revenue
-  * Units Sold
-  * Segment
-  * Most Used Fuel Type
-
-* Line Chart
-
-  * Revenue by Region
-
-* Bar Chart
-
-  * Units Sold by Color
-
-* Map Visualization
-
-  * Units Sold by Country
-
-
-
-📌 Key Insights
-
-* SUV segment (AMG G 63) shows strong global demand
-* Petrol is the most commonly used fuel type
-* Europe and USA contribute significantly to revenue
-* Sales performance varies across models and regions
-* Color preferences influence purchase behavior
-
-
-
-🎨 Dashboard Design
-
-The dashboard follows a premium dark theme inspired by Mercedes-Benz branding, featuring:
-
-* Minimalistic black and white color palette
-* Consistent layout across all pages
-* Clean navigation bar for model selection
-* Balanced spacing and visual hierarchy
-
-
-
-🚀 How to Use
-
-1. Download the `.pbix` file from this repository
-2. Open it using Power BI Desktop
-3. Navigate between pages using the top menu
-4. Interact with charts and visuals to explore insights
-
-
-
-
-
-
-
-
-
-
-🙌 Author
+## Author
 
 Vishnu A Nambiar
 
-
-
-## 🙌 Author
-
-**Vishnu A Nambiar**
-
+Personal portfolio project; the Python reporting extension was prepared with AI-assisted coding support.
